@@ -9,9 +9,18 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import java.time.Clock
+import java.time.Instant
+import java.time.ZoneId
+
+/** Reads the zone on every call; Clock.systemDefaultZone() keeps the one from process start, which is wrong after travel. */
+private object DeviceClock : Clock() {
+    override fun getZone(): ZoneId = ZoneId.systemDefault()
+    override fun withZone(zone: ZoneId): Clock = system(zone)
+    override fun instant(): Instant = Instant.now()
+}
 
 /** Hand-rolled dependency container. Screens use [LocalGraph]; services, receivers and widgets use [AppGraph.get]. */
-class AppGraph(val context: Context, val db: FypDatabase, clock: Clock = Clock.systemDefaultZone()) {
+class AppGraph(val context: Context, val db: FypDatabase, clock: Clock = DeviceClock) {
     /** Outlives any screen. Use it for saves that must finish after the user navigates away. */
     val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
     val repo = FypRepository(db, scope, clock)

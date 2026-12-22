@@ -1,0 +1,7 @@
+<resources>
+    <string name="profile_widget_day">the day</string>
+    <string name="profile_widget_note">quick note</string>
+    <string name="profile_widget_day_about">a calm view of today</string>
+    <string name="profile_widget_note_about">one tap to jot something down</string>
+    <color name="profile_widget_bg">#FAF7F2</color>
+</resources>

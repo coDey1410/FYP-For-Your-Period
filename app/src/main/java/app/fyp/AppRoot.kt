@@ -45,9 +45,9 @@ private enum class Tab(val route: String, val label: String, val icon: ImageVect
 }
 
 @Composable
-fun AppRoot(settings: Settings) {
+fun AppRoot(settings: Settings, target: Dest? = null, onTarget: () -> Unit = {}) {
     LockGate {
-        if (!settings.onboarded) OnboardingScreen() else MainShell()
+        if (!settings.onboarded) OnboardingScreen() else MainShell(target, onTarget)
     }
 }
 
@@ -71,7 +71,7 @@ private fun NavHostController.openTab(route: String) = navigate(route) {
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-internal fun MainShell() {
+internal fun MainShell(target: Dest? = null, onTarget: () -> Unit = {}) {
     val controller = rememberNavController()
     var careTab by rememberSaveable { mutableStateOf(CareTab.RELIEF) }
     var sheetDate by rememberSaveable { mutableStateOf<String?>(null) }
@@ -110,6 +110,8 @@ internal fun MainShell() {
                 composable("privacy") { PrivacyScreen() }
                 composable("partner") { PartnerScreen() }
             }
+            // After NavHost, so the graph exists by the time this runs.
+            LaunchedEffect(target) { if (target != null) { nav.go(target); onTarget() } }
             val route = controller.currentBackStackEntryAsState().value?.destination?.route
             AnimatedVisibility(Tab.entries.any { it.route == route }, Modifier.align(Alignment.BottomCenter),
                 enter = fadeIn(Motion.soft()) + slideInVertically(Motion.soft()) { it / 2 }, exit = fadeOut(Motion.soft())) {

@@ -1,5 +1,7 @@
 <resources>
     <string name="app_name">For Your Period</string>
+    <!-- Shown in notification headers and system settings, so it must not say what the app is. -->
+    <string name="app_label">FYP</string>
     <color name="canvas">#FAF7F2</color>
     <style name="FypTheme" parent="android:Theme.Material.Light.NoActionBar">
         <item name="android:windowBackground">@color/canvas</item>

@@ -1,5 +1,6 @@
 package app.fyp
 
+import android.content.Intent
 import android.os.Build
 import android.os.Bundle
 import androidx.activity.compose.setContent
@@ -12,6 +13,7 @@ import androidx.compose.ui.unit.dp
 import androidx.fragment.app.FragmentActivity
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.fyp.core.AppGraph
+import app.fyp.core.Dest
 import app.fyp.core.LocalGraph
 import app.fyp.core.data.Settings
 import app.fyp.core.design.FypTheme
@@ -25,8 +27,21 @@ import kotlinx.coroutines.withContext
 
 /** FragmentActivity because BiometricPrompt needs one. */
 class MainActivity : FragmentActivity() {
+    /** Where a widget or notification asked to go; cleared once the shell has navigated. */
+    private var pending by mutableStateOf<Dest?>(null)
+
+    private fun readTarget(intent: Intent?) {
+        pending = when (intent?.getStringExtra("app.fyp.extra.OPEN")) {
+            "quick_log" -> Dest.QuickLog(); "reminders" -> Dest.Reminders; else -> pending
+        }
+    }
+
+    override fun onNewIntent(intent: Intent) { super.onNewIntent(intent); readTarget(intent) }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        // On recreation the old intent is delivered again and must not navigate twice.
+        if (savedInstanceState == null) readTarget(intent)
         enableEdgeToEdge()
         // Otherwise 3-button navigation gets an opaque white strip under the canvas.
         if (Build.VERSION.SDK_INT >= 29) window.isNavigationBarContrastEnforced = false
@@ -52,7 +67,7 @@ class MainActivity : FragmentActivity() {
                     val settings by graph.repo.settings.collectAsStateWithLifecycle(first)
                     val phase by remember { phaseFlow(graph) }.collectAsStateWithLifecycle(null as Phase?)
                     FypTheme(settings.theme, settings.darkMode, phase, settings.haptics) {
-                        CompositionLocalProvider(LocalGraph provides graph) { AppRoot(settings) }
+                        CompositionLocalProvider(LocalGraph provides graph) { AppRoot(settings, pending) { pending = null } }
                     }
                 }
             }
