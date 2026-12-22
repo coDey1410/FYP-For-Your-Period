@@ -1,0 +1,6 @@
+#!/bin/zsh
+# Serialised Gradle wrapper: several agents share this checkout, and one build at a time keeps memory sane.
+# Usage: tools/gw :feature:today:testDebugUnitTest
+cd "${0:a:h}/.."
+export JAVA_HOME="${JAVA_HOME:-$(/usr/libexec/java_home -v 17)}"
+exec lockf -k .buildlock ./gradlew --console=plain -q "$@"

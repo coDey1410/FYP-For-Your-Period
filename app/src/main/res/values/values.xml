@@ -1,0 +1,9 @@
+<resources>
+    <string name="app_name">For Your Period</string>
+    <color name="canvas">#FAF7F2</color>
+    <style name="FypTheme" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/canvas</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+    </style>
+</resources>

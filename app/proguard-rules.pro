@@ -1,0 +1,4 @@
+-keep class net.zetetic.database.** { *; }
+-dontwarn org.bouncycastle.**
+-dontwarn org.conscrypt.**
+-dontwarn org.openjsse.**

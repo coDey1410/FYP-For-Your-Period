@@ -1,0 +1,8 @@
+.gradle/
+build/
+local.properties
+*.apk
+.DS_Store
+.kotlin/
+.buildlock/
+snapshots/
