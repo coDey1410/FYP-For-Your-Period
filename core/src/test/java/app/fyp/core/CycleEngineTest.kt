@@ -92,6 +92,13 @@ class CycleEngineTest {
         assertEquals(one, PeriodEditor.start(one, d.plusDays(4)))
         assertEquals(2, PeriodEditor.start(one, d.plusDays(30)).size)
     }
+    @Test fun startSoonAfterAPeriodIsNotANewCycle() {
+        val closed = listOf(Period(d, d.plusDays(4)))
+        assertEquals(listOf(Period(d, d.plusDays(5))), PeriodEditor.start(closed, d.plusDays(5)))
+        assertEquals(closed, PeriodEditor.start(closed, d.plusDays(12)))
+        assertFalse(PeriodEditor.canStart(closed, d.plusDays(12)))
+        assertEquals(2, PeriodEditor.start(closed, d.plusDays(21)).size)
+    }
     @Test fun editorEndsAndRefusesDistantEnd() {
         val one = PeriodEditor.start(emptyList(), d)
         assertEquals(d.plusDays(4), PeriodEditor.end(one, d.plusDays(4)).single().end)

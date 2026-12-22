@@ -67,6 +67,11 @@ class FypRepository(private val db: FypDatabase, private val scope: CoroutineSco
         dao.putCycles(dao.cyclesNow().filter { it.start == start }.map { it.copy(atypical = atypical, atypicalReason = reason.takeIf { atypical }) })
     }
 
+    /** Undo support: puts [before] back, but only if the periods still equal [expected]. Returns whether it did. */
+    suspend fun restoreCycles(before: List<CycleRow>, expected: List<CycleRow>): Boolean = writes.withLock {
+        (dao.cyclesNow() == expected).also { if (it) dao.replaceCycles(before) }
+    }
+
     private suspend fun editPeriods(edit: (List<Period>) -> List<Period>) = writes.withLock {
         val rows = dao.cyclesNow()
         val before = rows.map { it.toPeriod() }
