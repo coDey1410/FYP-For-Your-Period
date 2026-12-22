@@ -27,6 +27,8 @@ subprojects {
             isReturnDefaultValues = true
             all {
                 it.maxHeapSize = "2g"
+                // A composable that never goes idle would otherwise hang the shared build forever.
+                it.timeout.set(java.time.Duration.ofMinutes(5))
                 it.systemProperty("robolectric.graphicsMode", "NATIVE")
                 it.systemProperty("robolectric.pixelCopyRenderMode", "hardware")
                 it.systemProperty("roborazzi.test.record", "true")
