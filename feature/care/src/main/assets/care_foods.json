@@ -1,0 +1,907 @@
+{
+ "phases": {
+  "MENSTRUAL": {
+   "title": "warm and iron-rich",
+   "intro": "Iron helps replace what bleeding takes, and vitamin C helps your body absorb the plant kind.",
+   "foods": [
+    {
+     "name": "palak dal with lemon",
+     "note": "Lentils and spinach for iron. The squeeze of lemon helps it count.",
+     "nutrients": [
+      "iron",
+      "protein",
+      "fiber"
+     ],
+     "diet": "vegan",
+     "art": "bowl"
+    },
+    {
+     "name": "orange and beetroot salad",
+     "note": "Bright, juicy, and good with a handful of pumpkin seeds on top.",
+     "nutrients": [
+      "iron",
+      "magnesium",
+      "fiber"
+     ],
+     "diet": "vegan",
+     "art": "plate"
+    },
+    {
+     "name": "salmon with greens",
+     "note": "A pan, ten minutes, lemon over everything.",
+     "nutrients": [
+      "omega-3",
+      "protein",
+      "iron"
+     ],
+     "diet": "everything",
+     "art": "plate"
+    },
+    {
+     "name": "ragi porridge with dates",
+     "note": "Warm, malty and gentle when you don't feel like much.",
+     "nutrients": [
+      "iron",
+      "fiber"
+     ],
+     "diet": "vegan",
+     "art": "bowl"
+    },
+    {
+     "name": "chickpea and tomato stew",
+     "note": "One pot, better tomorrow. Tomatoes bring the vitamin C.",
+     "nutrients": [
+      "iron",
+      "protein",
+      "fiber"
+     ],
+     "diet": "vegan",
+     "art": "bowl"
+    },
+    {
+     "name": "rajma chawal",
+     "note": "Kidney beans and rice, with raw onion and lime on the side.",
+     "nutrients": [
+      "iron",
+      "protein",
+      "fiber"
+     ],
+     "diet": "vegan",
+     "art": "plate"
+    },
+    {
+     "name": "walnuts and a kiwi",
+     "note": "Something small for the sofa.",
+     "nutrients": [
+      "omega-3",
+      "magnesium"
+     ],
+     "diet": "vegan",
+     "art": "snack"
+    },
+    {
+     "name": "beef and pepper stir-fry",
+     "note": "Red meat has the easiest iron to absorb. Peppers add crunch.",
+     "nutrients": [
+      "iron",
+      "protein"
+     ],
+     "diet": "everything",
+     "art": "plate"
+    },
+    {
+     "name": "moong khichdi with ghee",
+     "note": "The softest dinner there is. Add a spoon of yogurt if you like.",
+     "nutrients": [
+      "protein",
+      "fiber"
+     ],
+     "diet": "vegetarian",
+     "art": "bowl"
+    },
+    {
+     "name": "oats, berries and flaxseed",
+     "note": "Stir the flax in at the end so it stays nutty.",
+     "nutrients": [
+      "iron",
+      "omega-3",
+      "fiber"
+     ],
+     "diet": "vegan",
+     "art": "bowl"
+    },
+    {
+     "name": "eggs on toast with tomatoes",
+     "note": "For when cooking is a stretch.",
+     "nutrients": [
+      "protein",
+      "iron"
+     ],
+     "diet": "vegetarian",
+     "art": "toast"
+    },
+    {
+     "name": "sprouted moong chaat",
+     "note": "Cucumber, tomato, lots of lime. Steam the sprouts first.",
+     "nutrients": [
+      "iron",
+      "protein",
+      "fiber"
+     ],
+     "diet": "vegan",
+     "art": "bowl"
+    },
+    {
+     "name": "black bean tacos",
+     "note": "Lime, coriander, whatever salsa is open.",
+     "nutrients": [
+      "iron",
+      "protein",
+      "fiber"
+     ],
+     "diet": "vegan",
+     "art": "plate"
+    },
+    {
+     "name": "tofu and broccoli noodles",
+     "note": "Tofu for iron, broccoli for vitamin C, noodles for comfort.",
+     "nutrients": [
+      "iron",
+      "protein",
+      "fiber"
+     ],
+     "diet": "vegan",
+     "art": "bowl"
+    }
+   ]
+  },
+  "FOLLICULAR": {
+   "title": "fresh and filling",
+   "intro": "Bleeding is behind you for now. Color, protein and a little something fermented are an easy place to start.",
+   "foods": [
+    {
+     "name": "idli with sambar",
+     "note": "Fermented, steamed, and full of vegetables on the side.",
+     "nutrients": [
+      "protein",
+      "fiber"
+     ],
+     "diet": "vegan",
+     "art": "plate"
+    },
+    {
+     "name": "chicken and quinoa bowl",
+     "note": "Add whatever crunchy veg needs using up.",
+     "nutrients": [
+      "protein",
+      "fiber"
+     ],
+     "diet": "everything",
+     "art": "bowl"
+    },
+    {
+     "name": "kimchi fried rice with egg",
+     "note": "Yesterday's rice, one egg, done in ten.",
+     "nutrients": [
+      "protein"
+     ],
+     "diet": "everything",
+     "art": "bowl"
+    },
+    {
+     "name": "chana salad",
+     "note": "Chickpeas, cucumber, onion, chaat masala. Keeps well for lunch.",
+     "nutrients": [
+      "protein",
+      "fiber",
+      "iron"
+     ],
+     "diet": "vegan",
+     "art": "bowl"
+    },
+    {
+     "name": "roasted cauliflower with tahini",
+     "note": "Let the edges go dark. That's the good part.",
+     "nutrients": [
+      "fiber",
+      "magnesium"
+     ],
+     "diet": "vegan",
+     "art": "plate"
+    },
+    {
+     "name": "greek yogurt, fruit and seeds",
+     "note": "Live yogurt has friendly cultures. Any fruit works.",
+     "nutrients": [
+      "protein",
+      "omega-3"
+     ],
+     "diet": "vegetarian",
+     "art": "bowl"
+    },
+    {
+     "name": "besan chilla with mint chutney",
+     "note": "Chickpea-flour pancakes with grated veg folded in.",
+     "nutrients": [
+      "protein",
+      "fiber"
+     ],
+     "diet": "vegan",
+     "art": "plate"
+    },
+    {
+     "name": "miso soup with tofu and greens",
+     "note": "Stir the miso in off the heat.",
+     "nutrients": [
+      "protein"
+     ],
+     "diet": "vegan",
+     "art": "bowl"
+    },
+    {
+     "name": "lentil and cabbage slaw wrap",
+     "note": "Crunchy, tangy, holds together on the go.",
+     "nutrients": [
+      "protein",
+      "fiber",
+      "iron"
+     ],
+     "diet": "vegan",
+     "art": "toast"
+    },
+    {
+     "name": "grilled fish with millet",
+     "note": "Lemon, herbs, a spoon of green chutney.",
+     "nutrients": [
+      "protein",
+      "omega-3",
+      "magnesium"
+     ],
+     "diet": "everything",
+     "art": "plate"
+    },
+    {
+     "name": "dhokla with sprouts",
+     "note": "Light, a little sour, good at any hour.",
+     "nutrients": [
+      "protein",
+      "fiber"
+     ],
+     "diet": "vegan",
+     "art": "plate"
+    },
+    {
+     "name": "broccoli and white bean pasta",
+     "note": "Mash some of the beans to make it creamy.",
+     "nutrients": [
+      "protein",
+      "fiber",
+      "iron"
+     ],
+     "diet": "vegan",
+     "art": "bowl"
+    },
+    {
+     "name": "paneer and pepper skewers",
+     "note": "Yogurt, spice, a very hot pan.",
+     "nutrients": [
+      "protein"
+     ],
+     "diet": "vegetarian",
+     "art": "plate"
+    },
+    {
+     "name": "edamame with sea salt",
+     "note": "A bowl of these and something to watch.",
+     "nutrients": [
+      "protein",
+      "fiber",
+      "magnesium"
+     ],
+     "diet": "vegan",
+     "art": "snack"
+    }
+   ]
+  },
+  "OVULATORY": {
+   "title": "bright and full of fiber",
+   "intro": "Around the middle of your cycle: plenty of plants, some good fats, and an extra glass of water.",
+   "foods": [
+    {
+     "name": "avocado and chickpea toast",
+     "note": "Mash them together with lemon and chilli.",
+     "nutrients": [
+      "fiber",
+      "protein",
+      "magnesium"
+     ],
+     "diet": "vegan",
+     "art": "toast"
+    },
+    {
+     "name": "bajra roti with greens",
+     "note": "Millet flatbread and garlicky saag. Butter optional, encouraged.",
+     "nutrients": [
+      "fiber",
+      "iron",
+      "magnesium"
+     ],
+     "diet": "vegan",
+     "art": "plate"
+    },
+    {
+     "name": "rainbow grain bowl",
+     "note": "Brown rice, carrot, cabbage, seeds. Dress it well.",
+     "nutrients": [
+      "fiber",
+      "magnesium"
+     ],
+     "diet": "vegan",
+     "art": "bowl"
+    },
+    {
+     "name": "cucumber and watermelon salad",
+     "note": "Cool, juicy, a pinch of black salt.",
+     "nutrients": [],
+     "diet": "vegan",
+     "art": "plate"
+    },
+    {
+     "name": "vegetable upma",
+     "note": "Semolina with every vegetable in the drawer.",
+     "nutrients": [
+      "fiber"
+     ],
+     "diet": "vegan",
+     "art": "bowl"
+    },
+    {
+     "name": "prawn and mango salad",
+     "note": "Sweet, sharp, five minutes if the prawns are cooked.",
+     "nutrients": [
+      "protein"
+     ],
+     "diet": "everything",
+     "art": "plate"
+    },
+    {
+     "name": "mixed vegetable poriyal",
+     "note": "Beans, carrot, coconut, mustard seeds popping.",
+     "nutrients": [
+      "fiber"
+     ],
+     "diet": "vegan",
+     "art": "plate"
+    },
+    {
+     "name": "hummus with everything crunchy",
+     "note": "Carrot, pepper, cucumber, warm pitta.",
+     "nutrients": [
+      "fiber",
+      "protein"
+     ],
+     "diet": "vegan",
+     "art": "snack"
+    },
+    {
+     "name": "tabbouleh with feta",
+     "note": "Mostly herbs, the way it should be.",
+     "nutrients": [
+      "fiber"
+     ],
+     "diet": "vegetarian",
+     "art": "bowl"
+    },
+    {
+     "name": "chia pudding with mango",
+     "note": "Make it tonight, thank yourself tomorrow.",
+     "nutrients": [
+      "fiber",
+      "omega-3",
+      "magnesium"
+     ],
+     "diet": "vegan",
+     "art": "glass"
+    },
+    {
+     "name": "sardines on rye",
+     "note": "Straight from the tin, plenty of lemon.",
+     "nutrients": [
+      "omega-3",
+      "protein",
+      "fiber"
+     ],
+     "diet": "everything",
+     "art": "toast"
+    },
+    {
+     "name": "masoor dal and brown rice",
+     "note": "Red lentils cook in twenty minutes, no soaking.",
+     "nutrients": [
+      "fiber",
+      "protein",
+      "iron"
+     ],
+     "diet": "vegan",
+     "art": "bowl"
+    },
+    {
+     "name": "berry and spinach smoothie",
+     "note": "You will taste only the berries.",
+     "nutrients": [
+      "fiber",
+      "iron"
+     ],
+     "diet": "vegan",
+     "art": "glass"
+    },
+    {
+     "name": "sunflower and pumpkin seed mix",
+     "note": "Toast them in a dry pan until they smell like popcorn.",
+     "nutrients": [
+      "magnesium",
+      "fiber"
+     ],
+     "diet": "vegan",
+     "art": "snack"
+    }
+   ]
+  },
+  "LUTEAL": {
+   "title": "steady and comforting",
+   "intro": "Hunger often picks up before a period. That's normal. Foods that keep you full can make the days feel steadier.",
+   "foods": [
+    {
+     "name": "roasted sweet potato with yogurt",
+     "note": "Split it open, add chilli and something green.",
+     "nutrients": [
+      "fiber",
+      "magnesium"
+     ],
+     "diet": "vegetarian",
+     "art": "plate"
+    },
+    {
+     "name": "dark chocolate and almonds",
+     "note": "Both have magnesium. Also, it's chocolate.",
+     "nutrients": [
+      "magnesium"
+     ],
+     "diet": "vegan",
+     "art": "snack"
+    },
+    {
+     "name": "oats with banana and peanut butter",
+     "note": "Works at 8am and at 10pm.",
+     "nutrients": [
+      "fiber",
+      "magnesium",
+      "protein"
+     ],
+     "diet": "vegan",
+     "art": "bowl"
+    },
+    {
+     "name": "shakarkandi chaat",
+     "note": "Sweet potato, lemon, roasted cumin.",
+     "nutrients": [
+      "fiber"
+     ],
+     "diet": "vegan",
+     "art": "plate"
+    },
+    {
+     "name": "mushroom and barley soup",
+     "note": "Slow, brown, exactly right for a grey day.",
+     "nutrients": [
+      "fiber"
+     ],
+     "diet": "vegan",
+     "art": "bowl"
+    },
+    {
+     "name": "curd rice",
+     "note": "Cool and calming, with a crackle of mustard seeds. Yogurt brings calcium.",
+     "nutrients": [
+      "protein"
+     ],
+     "diet": "vegetarian",
+     "art": "bowl"
+    },
+    {
+     "name": "baked eggs in tomato",
+     "note": "Bread for scooping is not optional.",
+     "nutrients": [
+      "protein",
+      "iron"
+     ],
+     "diet": "vegetarian",
+     "art": "bowl"
+    },
+    {
+     "name": "roasted makhana",
+     "note": "Fox nuts, a little ghee or oil, black pepper.",
+     "nutrients": [
+      "magnesium"
+     ],
+     "diet": "vegan",
+     "art": "snack"
+    },
+    {
+     "name": "salmon and potato traybake",
+     "note": "One tray. Salmon is one of the few foods with vitamin D.",
+     "nutrients": [
+      "omega-3",
+      "protein"
+     ],
+     "diet": "everything",
+     "art": "plate"
+    },
+    {
+     "name": "tofu and cashew curry",
+     "note": "Choose calcium-set tofu if you see it.",
+     "nutrients": [
+      "protein",
+      "magnesium",
+      "iron"
+     ],
+     "diet": "vegan",
+     "art": "bowl"
+    },
+    {
+     "name": "banana with sesame and jaggery",
+     "note": "Sesame is quietly rich in calcium.",
+     "nutrients": [
+      "magnesium"
+     ],
+     "diet": "vegan",
+     "art": "snack"
+    },
+    {
+     "name": "brown rice pulao with peas",
+     "note": "Whole spices do most of the work.",
+     "nutrients": [
+      "fiber",
+      "protein",
+      "magnesium"
+     ],
+     "diet": "vegan",
+     "art": "plate"
+    },
+    {
+     "name": "turkey and bean chilli",
+     "note": "Make a big pot. Future you will be tired.",
+     "nutrients": [
+      "protein",
+      "fiber",
+      "iron"
+     ],
+     "diet": "everything",
+     "art": "bowl"
+    },
+    {
+     "name": "wholegrain toast and almond butter",
+     "note": "A small thing that holds you until dinner.",
+     "nutrients": [
+      "fiber",
+      "magnesium"
+     ],
+     "diet": "vegan",
+     "art": "toast"
+    }
+   ]
+  }
+ },
+ "general": {
+  "title": "good things to eat",
+  "intro": "Everyday ideas, for any day.",
+  "foods": [
+   {
+    "name": "dal, rice and something green",
+    "note": "A whole comforting meal in one bowl.",
+    "nutrients": [
+     "protein",
+     "fiber",
+     "iron"
+    ],
+    "diet": "vegan",
+    "art": "bowl"
+   },
+   {
+    "name": "vegetable omelette",
+    "note": "Whatever is in the fridge, folded in.",
+    "nutrients": [
+     "protein"
+    ],
+    "diet": "vegetarian",
+    "art": "plate"
+   },
+   {
+    "name": "minestrone",
+    "note": "Beans, pasta, vegetables. Freezes well.",
+    "nutrients": [
+     "fiber",
+     "protein"
+    ],
+    "diet": "vegan",
+    "art": "bowl"
+   },
+   {
+    "name": "roast chicken and root vegetables",
+    "note": "Low effort, smells wonderful.",
+    "nutrients": [
+     "protein",
+     "fiber"
+    ],
+    "diet": "everything",
+    "art": "plate"
+   },
+   {
+    "name": "peanut butter and banana toast",
+    "note": "Two minutes, no dishes.",
+    "nutrients": [
+     "protein",
+     "magnesium",
+     "fiber"
+    ],
+    "diet": "vegan",
+    "art": "toast"
+   },
+   {
+    "name": "poha with peas and peanuts",
+    "note": "Light, lemony, good any time of day.",
+    "nutrients": [
+     "iron",
+     "fiber"
+    ],
+    "diet": "vegan",
+    "art": "bowl"
+   },
+   {
+    "name": "lentil bolognese",
+    "note": "Nobody at the table will complain.",
+    "nutrients": [
+     "protein",
+     "iron",
+     "fiber"
+    ],
+    "diet": "vegan",
+    "art": "plate"
+   },
+   {
+    "name": "trail mix and a pear",
+    "note": "For the bottom of your bag.",
+    "nutrients": [
+     "magnesium",
+     "fiber",
+     "omega-3"
+    ],
+    "diet": "vegan",
+    "art": "snack"
+   },
+   {
+    "name": "tuna and white bean salad",
+    "note": "Lemon, parsley, good bread.",
+    "nutrients": [
+     "protein",
+     "omega-3",
+     "fiber"
+    ],
+    "diet": "everything",
+    "art": "bowl"
+   },
+   {
+    "name": "chole with roti",
+    "note": "Tangy, filling, better the next day.",
+    "nutrients": [
+     "protein",
+     "fiber",
+     "iron"
+    ],
+    "diet": "vegan",
+    "art": "plate"
+   },
+   {
+    "name": "overnight oats",
+    "note": "Five minutes tonight, breakfast tomorrow.",
+    "nutrients": [
+     "fiber",
+     "magnesium"
+    ],
+    "diet": "vegan",
+    "art": "glass"
+   },
+   {
+    "name": "tofu scramble",
+    "note": "Turmeric for colour, black salt for that eggy taste.",
+    "nutrients": [
+     "protein",
+     "iron"
+    ],
+    "diet": "vegan",
+    "art": "plate"
+   },
+   {
+    "name": "paneer bhurji with toast",
+    "note": "Crumbled, spiced, ten minutes.",
+    "nutrients": [
+     "protein"
+    ],
+    "diet": "vegetarian",
+    "art": "toast"
+   },
+   {
+    "name": "baked potato with beans",
+    "note": "Butter it properly.",
+    "nutrients": [
+     "fiber",
+     "protein"
+    ],
+    "diet": "vegan",
+    "art": "plate"
+   }
+  ]
+ },
+ "pregnancy": {
+  "title": "simple, nourishing food",
+  "intro": "Everyday ideas. Your midwife or doctor can tell you what suits your pregnancy.",
+  "foods": [
+   {
+    "name": "dal and rice with lemon",
+    "note": "Lentils for iron and folate, lemon to help the iron along.",
+    "nutrients": [
+     "iron",
+     "protein",
+     "fiber"
+    ],
+    "diet": "vegan",
+    "art": "bowl"
+   },
+   {
+    "name": "well-cooked eggs on toast",
+    "note": "Set all the way through.",
+    "nutrients": [
+     "protein"
+    ],
+    "diet": "vegetarian",
+    "art": "toast"
+   },
+   {
+    "name": "pasteurized yogurt with fruit",
+    "note": "Easy on a queasy morning. Wash the fruit first.",
+    "nutrients": [
+     "protein"
+    ],
+    "diet": "vegetarian",
+    "art": "bowl"
+   },
+   {
+    "name": "chickpea and spinach curry",
+    "note": "Iron and fiber in one pan.",
+    "nutrients": [
+     "iron",
+     "fiber",
+     "protein"
+    ],
+    "diet": "vegan",
+    "art": "bowl"
+   },
+   {
+    "name": "baked salmon, cooked through",
+    "note": "Low in mercury, with omega-3s.",
+    "nutrients": [
+     "omega-3",
+     "protein"
+    ],
+    "diet": "everything",
+    "art": "plate"
+   },
+   {
+    "name": "oats with banana",
+    "note": "Gentle, filling, helps things keep moving.",
+    "nutrients": [
+     "fiber",
+     "magnesium"
+    ],
+    "diet": "vegan",
+    "art": "bowl"
+   },
+   {
+    "name": "dry toast or crackers",
+    "note": "Small and plain counts on a nauseous day.",
+    "nutrients": [],
+    "diet": "vegan",
+    "art": "toast"
+   },
+   {
+    "name": "bean and vegetable soup",
+    "note": "Warm, easy to sip, easy to reheat until steaming.",
+    "nutrients": [
+     "fiber",
+     "protein"
+    ],
+    "diet": "vegan",
+    "art": "bowl"
+   },
+   {
+    "name": "chicken and vegetable rice",
+    "note": "Cooked through, with whatever veg you can face.",
+    "nutrients": [
+     "protein",
+     "fiber"
+    ],
+    "diet": "everything",
+    "art": "plate"
+   },
+   {
+    "name": "walnuts and an apple",
+    "note": "A pocket snack for sudden hunger.",
+    "nutrients": [
+     "omega-3",
+     "fiber",
+     "magnesium"
+    ],
+    "diet": "vegan",
+    "art": "snack"
+   },
+   {
+    "name": "ragi dosa",
+    "note": "Crisp edges, and calcium from the ragi.",
+    "nutrients": [
+     "fiber",
+     "iron"
+    ],
+    "diet": "vegan",
+    "art": "plate"
+   },
+   {
+    "name": "tofu and broccoli rice bowl",
+    "note": "Calcium-set tofu is a good one to look for.",
+    "nutrients": [
+     "protein",
+     "iron",
+     "fiber"
+    ],
+    "diet": "vegan",
+    "art": "bowl"
+   }
+  ]
+ },
+ "teas": [
+  {
+   "name": "ginger",
+   "note": "Warming, with a little bite. Fresh slices are best.",
+   "care": "Check first if you take blood thinners. Can bother reflux."
+  },
+  {
+   "name": "peppermint",
+   "note": "Cooling when your tummy feels tight.",
+   "care": "Can make reflux worse."
+  },
+  {
+   "name": "chamomile",
+   "note": "Soft and apple-like. One for the evening.",
+   "care": "Avoid with ragweed or daisy allergies, and check first if you take blood thinners."
+  },
+  {
+   "name": "rooibos",
+   "note": "Red, smooth, naturally free of caffeine. Nice with milk.",
+   "care": ""
+  },
+  {
+   "name": "cumin water",
+   "note": "Jeera simmered in water, warm and savoury.",
+   "care": ""
+  },
+  {
+   "name": "tulsi",
+   "note": "Peppery and fragrant, common in Indian kitchens.",
+   "care": "Check first if you take blood thinners or diabetes medicine, or are trying to conceive."
+  },
+  {
+   "name": "lemon and honey",
+   "note": "Hot water, half a lemon, as much honey as you like.",
+   "care": ""
+  }
+ ]
+}
