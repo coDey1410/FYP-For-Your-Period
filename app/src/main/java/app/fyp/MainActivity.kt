@@ -28,6 +28,8 @@ class MainActivity : FragmentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
+        // Otherwise 3-button navigation gets an opaque white strip under the canvas.
+        if (Build.VERSION.SDK_INT >= 29) window.isNavigationBarContrastEnforced = false
         // Keeps cycle data out of the recent-apps thumbnail.
         if (Build.VERSION.SDK_INT >= 33) setRecentsScreenshotEnabled(false)
         setContent {
