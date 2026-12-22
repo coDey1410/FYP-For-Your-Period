@@ -4,5 +4,5 @@ local.properties
 *.apk
 .DS_Store
 .kotlin/
-.buildlock/
+.buildlock
 snapshots/
