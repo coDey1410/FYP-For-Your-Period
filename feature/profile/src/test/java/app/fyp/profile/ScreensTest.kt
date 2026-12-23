@@ -36,10 +36,10 @@ class TallScreensTest : SnapTest() {
     @Test fun privacyDark() = snap("privacy", dark = true) { PrivacyScreen() }
     @Test fun reminders() = snap("reminders", lively()) { RemindersScreen() }
     @Test fun remindersDark() = snap("reminders", lively(), dark = true) { RemindersScreen() }
-    @Test fun partner() { show(lively()) { PartnerScreen() }; rule.onNodeWithText("how today feels").performClick(); rule.onNodeWithText("today's phase").performClick(); settle(); capture("partner-light") }
+    @Test fun partner() { show(lively()) { PartnerScreen() }; awaitText("how today feels"); rule.onNodeWithText("how today feels").performClick(); rule.onNodeWithText("today's phase").performClick(); settle(); capture("partner-light") }
     @Test fun partnerDark() = snap("partner", lively(), dark = true) { PartnerScreen() }
-    @Test fun edit() { show(lively()) { RemindersScreen() }; rule.onNodeWithText("add a reminder").performClick(); settle(); capture("reminder-pick"); rule.onNodeWithText("patch").performClick(); settle(); capture("reminder-edit") }
-    @Test fun missed() { show(lively()) { RemindersScreen() }; rule.onNodeWithText("missed one?").performClick(); settle(); capture("reminder-missed") }
+    @Test fun edit() { show(lively()) { RemindersScreen() }; awaitText("add a reminder"); rule.onNodeWithText("add a reminder").performClick(); settle(); capture("reminder-pick"); rule.onNodeWithText("patch").performClick(); settle(); capture("reminder-edit") }
+    @Test fun missed() { show(lively()) { RemindersScreen() }; awaitText("missed one?"); rule.onNodeWithText("missed one?").performClick(); settle(); capture("reminder-missed") }
     @Test fun story() { show { PrivacyScreen() }; rule.onNodeWithText("see exactly what is kept and sent", useUnmergedTree = true).performClick(); settle(); capture("privacy-story") }
 }
 

@@ -5,6 +5,7 @@ import androidx.activity.ComponentActivity
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
+import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onRoot
 import androidx.test.core.app.ApplicationProvider
 import app.fyp.core.*
@@ -59,6 +60,8 @@ abstract class SnapTest {
     }
     /** Room emits off the main thread: call after an action until your data is on screen. */
     fun settle(ms: Long = 400) { Thread.sleep(ms); rule.waitForIdle() }
+    /** Waits for loaded data to put [text] on screen. Prefer it to a fixed [settle] before tapping. */
+    fun awaitText(text: String) = rule.waitUntil(10_000) { rule.onAllNodesWithText(text, useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty() }
     fun capture(name: String) = rule.onRoot().captureRoboImage("${System.getProperty("snapshotDir")}/$name.png")
     fun snap(name: String, graph: AppGraph = graph(), dark: Boolean = false, phase: Phase? = null, theme: ThemeId = ThemeId.BOTANICAL, content: @Composable () -> Unit) {
         show(graph, dark, phase, theme, content); capture("$name-${if (dark) "dark" else "light"}")
