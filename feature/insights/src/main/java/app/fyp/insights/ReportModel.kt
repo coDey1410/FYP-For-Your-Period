@@ -73,7 +73,7 @@ object ReportBuilder {
         ))
         b += Block.Text(buildList {
             add(if (lengths.isEmpty()) "No complete cycle falls in these months." else "Based on ${count(lengths.size, "complete cycle")} that started in these months; cycles marked atypical and gaps of over ${CycleEngine.PLAUSIBLE.last} days are left out of the averages.")
-            add("Something was logged on ${logs.count { it != DailyLog(it.date) }} of ${between(from, d.today) + 1} days.")
+            add("Daily check-ins on ${logs.count { it != DailyLog(it.date) }} of ${between(from, d.today) + 1} days.")
             d.snapshot.current?.let { add("Last period started ${it.start.format(full)}.") }
             if (d.settings.stage != LifeStage.CYCLE) add("Tracking mode: ${d.settings.stage.label}.")
             if (d.settings.noBleeding) add("No-bleeding mode is on.")

@@ -71,7 +71,7 @@ private fun TodayContent(
         Spacer(Modifier.height(32.dp))
         Column(Modifier.padding(horizontal = 20.dp), verticalArrangement = Arrangement.spacedBy(20.dp)) {
             reliefCard()
-            insight(s, settings).let { InsightCard(it) { go(Dest.Library()) } }
+            insight(s, settings).let { InsightCard(it) { go(Dest.Library("phases")) } }
             if (showsHormones(mode, settings)) HormoneSection(s, settings, preview)
             stageCards()
             NourishCard(nutrition, settings.waterGoal, nutrientsFor(s.phase), onNutrition, { go(Dest.Care(CareTab.EAT)) }, Modifier.padding(top = 8.dp))

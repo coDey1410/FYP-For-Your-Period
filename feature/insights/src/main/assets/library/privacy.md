@@ -18,7 +18,7 @@ Only when you choose it:
 - you **export** your data or make a backup
 - you share something with a **partner**
 - you turn on **Health Connect**, which lets workouts go to your phone's health storage
-- you turn on **packaged-food lookup**, which sends a barcode or search words to Open Food Facts. It is off to begin with, and sends nothing about your cycle.
+- you turn on **packaged-food lookup**, which sends the barcode you scan or type to Open Food Facts. It is off to begin with, and sends nothing about your cycle.
 
 ## a few habits that help
 
