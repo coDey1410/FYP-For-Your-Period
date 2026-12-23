@@ -73,7 +73,7 @@ class MoveUiTest : SnapTest() {
     @Test fun leaveSheet() = snap("leave-sheet") { Box(Modifier.background(Fyp.colors.canvas).padding(top = 24.dp)) { LeaveSheet(Session("melt", 0, Catalog.routine("melt")!!.beats(), activeMs = 185_000), {}, {}) } }
     @Test fun rationale() = snap("health-rationale") { HealthRationale {} }
 
-    /** Every exercise at eight moments, painted by the real composable's palette. Look at these after touching Motions or Sculpt. */
+    /** Every exercise at six moments, painted by the real composable's palette. Look at these after touching Motions or Sculpt. */
     private fun sheet(name: String, ids: List<String>, dark: Boolean, phase: Phase) {
         show(dark = dark, phase = phase) {
             Column(Modifier.background(Fyp.colors.phase.aura)) { ids.forEach { id -> Row(Modifier.height(150.dp)) {

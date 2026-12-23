@@ -57,5 +57,5 @@ internal fun PickDate(initial: LocalDate, range: ClosedRange<LocalDate>, onPick:
     val colors = DatePickerDefaults.colors(containerColor = c.canvas, selectedDayContainerColor = c.phase.ink, selectedDayContentColor = c.onInk, todayDateBorderColor = c.phase.accent, todayContentColor = c.phase.ink)
     DatePickerDialog(onClose, confirmButton = {
         PillButton("choose", { state.selectedDateMillis?.let { onPick(Instant.ofEpochMilli(it).atZone(ZoneOffset.UTC).toLocalDate()) }; onClose() }, Modifier.padding(end = 12.dp, bottom = 8.dp))
-    }, dismissButton = { PillButton("cancel", onClose, kind = ButtonKind.QUIET) }, shape = CardShape, colors = colors) { DatePicker(state, title = null, colors = colors, showModeToggle = false) }
+    }, dismissButton = { PillButton("cancel", onClose, kind = ButtonKind.QUIET) }, shape = CardShape, colors = colors) { DatePicker(state, Modifier.padding(top = 12.dp), title = null, headline = null, colors = colors, showModeToggle = false) }
 }

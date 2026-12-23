@@ -28,6 +28,10 @@ import androidx.compose.ui.semantics.*
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LocalLifecycleOwner
+import androidx.lifecycle.repeatOnLifecycle
+import kotlinx.coroutines.delay
 import kotlin.math.roundToInt
 import kotlin.math.sin
 
@@ -40,13 +44,22 @@ val NavClearance = 120.dp
 @Composable
 fun Aura(modifier: Modifier = Modifier) {
     val c = Fyp.colors
-    val drift = if (LocalReduceMotion.current) 0f else rememberInfiniteTransition(label = "aura")
-        .animateFloat(0f, 6.283f, infiniteRepeatable(tween(24_000, easing = LinearEasing)), label = "drift").value
+    // Ten small steps a second look the same as full frame rate on a blur this soft, for a fraction of the battery.
+    // Read only while drawing, so a step never recomposes the page.
+    val drift = remember { mutableFloatStateOf(0f) }
+    if (!LocalReduceMotion.current) {
+        val owner = LocalLifecycleOwner.current
+        LaunchedEffect(owner) {
+            owner.repeatOnLifecycle(Lifecycle.State.RESUMED) {
+                while (true) { delay(100); drift.floatValue = (drift.floatValue + 6.283f / 240) % 6.283f }
+            }
+        }
+    }
     Box(modifier.fillMaxWidth().height(520.dp).drawBehind {
         val w = size.width
         fun blob(x: Float, y: Float, r: Float, color: Color) = drawRect(Brush.radialGradient(listOf(color, color.copy(alpha = 0f)), Offset(x, y), r))
-        blob(w * (.25f + .05f * sin(drift)), size.height * .22f, w * .8f, c.phase.aura)
-        blob(w * (.85f - .05f * sin(drift)), size.height * .42f, w * .62f, c.phase.accent.copy(alpha = if (c.isDark) .13f else .17f))
+        blob(w * (.25f + .05f * sin(drift.floatValue)), size.height * .22f, w * .8f, c.phase.aura)
+        blob(w * (.85f - .05f * sin(drift.floatValue)), size.height * .42f, w * .62f, c.phase.accent.copy(alpha = if (c.isDark) .13f else .17f))
     })
 }
 

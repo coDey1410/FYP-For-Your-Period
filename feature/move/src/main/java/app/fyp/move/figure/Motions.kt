@@ -105,12 +105,12 @@ object Motions {
     }
     private val happyBaby = run {
         fun p(roll: Number, z: Number): Pose {
-            val leg = hang(v(-24, 38, 20), v(-1, .1, 1.3), v(-1, .05, .1))
+            val leg = hang(v(-24, 38, 20), v(-1, .3, 1.2), v(-1, .05, .1))
             val hand = Reach(v(-7, 1, 4), v(-.2, -.2, 1), v(.5, .6, -.6), From.ANKLE)
-            return pose(v(0, 11.4, z), turn(192, 0, roll), turn(179, 0, roll), turn(175, 0, roll), turn(172, 0, roll), hand, leg)
+            return pose(v(0, 11.4, z), turn(187, 0, roll), turn(178, 0, roll), turn(175, 0, roll), turn(172, 0, roll), hand, leg)
         }
         Motion3(7f, 14f, 15f, 0f, setOf(Plant.BACK), order = listOf(Part.LEG_L, Part.ARM_L, Part.TORSO, Part.HEAD, Part.LEG_R, Part.ARM_R),
-            frame = keyed(Key(0f, p(15, 4)), Key(.5f, p(-15, -4))))
+            frame = keyed(Key(0f, p(12, 4)), Key(.5f, p(-12, -4))))
     }
     private val supineTwist = run {
         val arm = Reach(v(-46, WRIST, 65), v(1, .1, 0), v(0, 0, 1))
@@ -118,9 +118,10 @@ object Motions {
             val s = side.toFloat()
             fun leg(z: Float): Reach {
                 val lower = z * s > 0
-                return if (side == 0) Reach(v(34, SOLE, z), v(.2, 1, 0), v(1, 0, 0)) else Reach(v(36, if (lower) 5.2 else 16.5, 40 * s), v(-.12, if (lower) 0 else .1, s), v(1, 0, 0))
+                return if (side == 0) Reach(v(34, SOLE, z), v(.2, 1, 0), v(1, 0, 0)) else Reach(v(36, if (lower) 5.8 else 18, 40 * s), v(-.12, if (lower) 0 else .1, s), v(1, 0, 0))
             }
-            return pose(v(0, SEAT), turn(180, 0, 74 * s), turn(181), turn(178, 0, -20 * s), turn(178, 0, -48 * s), arm, leg(HIP), legL = leg(-HIP))
+            // Rolled onto one hip the pelvis is as high as it is wide.
+            return pose(v(0, if (side == 0) SEAT else 15.7f), turn(if (side == 0) 180 else 190, 0, 74 * s), turn(if (side == 0) 182 else 184), turn(178, 0, -20 * s), turn(178, 0, -48 * s), arm, leg(HIP), legL = leg(-HIP))
         }
         val mid = p(0); val r = p(1); val l = p(-1)
         Motion3(10f, 20f, 52f, .25f, setOf(Plant.BACK), sortLegs = true, order = listOf(Part.ARM_L, Part.ARM_R, Part.TORSO, Part.HEAD, Part.LEG_L, Part.LEG_R),
@@ -189,7 +190,7 @@ object Motions {
         skeleton(pose(v(0, 86.2f - 1.0f * cos(4 * PI.toFloat() * t)), turn(87, 0, -5 * swing), turn(86, 0, 6 * swing), turn(84), turn(89), arm(-swing, 1f), stride(t, 7f), arm(swing, -1f), stride(t + .5f, -7f)))
     })
     private val toeTaps = run {
-        val top = hang(v(40, 41.5, 0), v(-1, 1, .05), v(1, .1, 0)); val tap = hang(v(57.6, -1.6, 0), v(-.3, 1, .05), v(.86, -.5, 0))
+        val top = hang(v(40, 41.5, 0), v(-1, 1, .05), v(1, .1, 0)); val tap = hang(v(57.6, -.8, 0), v(-.3, 1, .05), v(.86, -.5, 0))
         val both = supine(181, 183, armsAlongside, top)
         Motion3(8f, 16f, 11f, .25f, setOf(Plant.BACK, Plant.HANDS), frame = loop(2, keyed(Key(0f, both), Key(.25f, supine(181, 183, armsAlongside, tap, top.mirrored())),
             Key(.5f, both), Key(.75f, supine(181, 183, armsAlongside, top, tap.mirrored())))))

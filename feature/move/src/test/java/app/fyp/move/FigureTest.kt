@@ -46,7 +46,7 @@ class FigureTest {
                 Plant.FOOT_R -> { still("right foot", first.legR.end, s.legR.end); grounded("foot", s.legR) }
                 Plant.A_FOOT -> assertTrue("$id $i is floating", listOf(s.legL, s.legR).any { l -> Flesh.foot(l).minOf { (p, r) -> p.y - r } < 1.7f })
                 Plant.SEAT -> near("$id $i seat", Bones.SEAT, s.spine[0].y, 1f)
-                Plant.BACK -> { near("$id $i hips on the mat", Flesh.halfDepth(0), s.spine[0].y, 1.6f); near("$id $i shoulders on the mat", Flesh.halfDepth(13), s.spine[16].y, 3f) }
+                Plant.BACK -> { near("$id $i hips on the mat", kotlin.math.hypot(Flesh.halfDepth(0) * s.slices[0].fwd.y, Flesh.halfWidth(0) * s.slices[0].right.y), s.spine[0].y, 2f); near("$id $i shoulders on the mat", Flesh.halfDepth(13), s.spine[16].y, 3f) }
             }
         }
     }

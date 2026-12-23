@@ -23,8 +23,6 @@ import org.robolectric.annotation.Config
 private const val TALL = "w411dp-h2400dp-420dpi"
 
 class LogScreensTest : SnapTest() {
-    @get:org.junit.Rule val tmpName = org.junit.rules.TestName()
-    @org.junit.Before fun tmpTrace() = java.io.File("/private/tmp/claude-501/s/112704428865/scratchpad/trace.txt").appendText(tmpName.methodName + "\n")
     @Composable private fun Sheet(content: @Composable () -> Unit) = Box(Modifier.fillMaxSize().background(Fyp.colors.canvas).padding(top = 28.dp)) { content() }
     private fun AppGraph.log(d: java.time.LocalDate = TODAY) = runBlocking { repo.dao.logNow(d) }
     private fun periods(g: AppGraph) = runBlocking { g.repo.dao.cyclesNow() }
@@ -93,10 +91,29 @@ class LogScreensTest : SnapTest() {
     @Test fun noteSurvivesLeavingAtOnce() {
         val g = graph { }; var here by mutableStateOf(true)
         show(g) { if (here) DetailedLogScreen(null) }
-        rule.mainClock.autoAdvance = false
-        rule.onNode(hasSetTextAction() and hasContentDescription("note")).performScrollTo().performTextInput("slept badly")
+        val note = rule.onNode(hasSetTextAction() and hasContentDescription("note"))
+        // Scroll before freezing the clock: performScrollTo waits for an animation that a frozen clock never finishes.
+        note.performScrollTo(); rule.mainClock.autoAdvance = false; note.performTextInput("slept badly")
         here = false; rule.mainClock.advanceTimeBy(100); Thread.sleep(300)
         assertEquals("slept badly", g.log()?.note)
+    }
+    /** Compose only redraws when state is written, so counting writes finds a screen that never settles. */
+    private fun writesDuring(block: () -> Unit): Int {
+        var writes = 0; val watch = androidx.compose.runtime.snapshots.Snapshot.registerApplyObserver { changed, _ -> writes += changed.size }
+        try { block() } finally { watch.dispose() }
+        return writes
+    }
+    private fun assertQuiet(what: String) {
+        settle(1_500); rule.mainClock.advanceTimeBy(1_000); settle() // let it load
+        assertEquals(what, 0, writesDuring { rule.mainClock.advanceTimeBy(5_000); settle() })
+    }
+    @Test fun screensGoQuiet() {
+        var step by mutableStateOf(0)
+        show(bleeding()) { when (step) { 0 -> DetailedLogScreen(null); 1 -> Sheet { QuickLogSheet(null) {} }; else -> StripScannerScreen(null) } }
+        assertQuiet("detail"); rule.onNodeWithText("body").performScrollTo().performClick(); rule.onNodeWithText("breakouts").performScrollTo().performClick(); assertQuiet("detail edited")
+        step = 1; assertQuiet("quick")
+        assertTrue("the counter sees a tap", writesDuring { rule.onNodeWithText("heavy").performClick(); settle() } > 0)
+        assertQuiet("quick edited"); step = 2; assertQuiet("strip")
     }
     @Test fun notesStayWithTheirDay() {
         val g = graph { }; show(g) { DetailedLogScreen(null) }

@@ -33,7 +33,7 @@ internal class AvatarColors(c: FypColors) {
         Tone.WALL to if (c.isDark) lerp(c.phase.aura, c.text, .1f) else lerp(c.canvas, c.phase.aura, .3f),
         Tone.WALL_EDGE to lerp(c.phase.aura, c.phase.accent, .3f),
         Tone.MAT to mat, Tone.MAT_EDGE to lerp(mat, legs, .5f), Tone.SHADOW to deep.copy(alpha = if (c.isDark) .13f else .055f),
-        Tone.CUSHION to lerp(warm.aura, warm.accent, if (c.isDark) .5f else .28f),
+        Tone.CUSHION to lerp(c.phase.aura, c.phase.accent, if (c.isDark) .5f else .24f),
         Tone.SKIN to skin, Tone.FACE to skin, Tone.SKIN_FAR to lerp(skin, legs, .24f), Tone.SEAM_SKIN to lerp(skin, legs, .45f),
         Tone.TOP to if (c.isDark) c.phase.ink else c.phase.accent, Tone.LEGS to legs, Tone.LEGS_FAR to lerp(legs, deep, .24f), Tone.SEAM_LEGS to lerp(legs, deep, .34f),
         Tone.HAIR to if (c.isDark) lerp(c.canvas, warm.accent, .3f) else lerp(c.text, c.phase.ink, .12f),

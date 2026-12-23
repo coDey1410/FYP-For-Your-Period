@@ -106,8 +106,8 @@ private fun Moves(sessions: List<LifeEvent>, act: (suspend LifeLog.() -> Unit) -
     } else Text("tap each time you feel a kick, roll or swish. it's a way to get to know your baby's own pattern.")
     PillButton(if (open == null) "felt the first one" else "felt another", { haptic(); act { kick() } }, Modifier.fillMaxWidth())
     if (open != null) Row { PillButton("finish", { act { finishKicks() } }, Modifier.weight(1f), ButtonKind.QUIET); PillButton("undo one", { act { unkick() } }, Modifier.weight(1f), ButtonKind.QUIET) }
-    sessions.filter { it.endMillis != null }.take(3).forEach { Entry("${it.count} in ${span(it.endMillis!! - it.startMillis)}", at(it.startMillis)) { act { delete(it) } } }
     Notice("there's no set number that's right for everyone. if movements slow down, change or stop, call your maternity unit straight away, day or night. please don't wait, and don't rely on a counter.")
+    sessions.filter { it.endMillis != null }.take(3).forEach { Entry("${it.count} in ${span(it.endMillis!! - it.startMillis)}", at(it.startMillis)) { act { delete(it) } } }
 }
 
 @Composable
@@ -123,9 +123,9 @@ private fun Contractions(week: Int?, all: List<LifeEvent>, act: (suspend LifeLog
         Column(Modifier.weight(1f)) { Text("${sum.count}", style = Type.heading); Soft("in two hours") }
     }
     PillButton(if (open == null) "it's starting" else "it's easing", { haptic(); act { if (open == null) startContraction() else stopContraction() } }, Modifier.fillMaxWidth())
-    all.take(4).forEach { Entry(it.endMillis?.let { e -> "lasted ${clockText(((e - it.startMillis) / 1000).toInt())}" } ?: "running now", at(it.startMillis)) { act { delete(it) } } }
     Notice((if (week != null && week < 37) "you're not yet 37 weeks, so call your maternity unit now if you're having regular tightenings. " else "call your maternity unit when they come about every five minutes and last around a minute, or sooner if that's what you were told. ") +
         "call straight away if your waters break, you're bleeding, the baby moves less, or something feels wrong. you don't need numbers to call.")
+    all.take(4).forEach { Entry(it.endMillis?.let { e -> "lasted ${clockText(((e - it.startMillis) / 1000).toInt())}" } ?: "running now", at(it.startMillis)) { act { delete(it) } } }
 }
 @Composable
 private fun Figure(name: String, seconds: Int?, modifier: Modifier) = Column(modifier) { Text(seconds?.let(::clockText) ?: "–", style = Type.heading); Soft(name) }

@@ -254,9 +254,9 @@ private fun StripRow(name: String, ratio: Float, onRemove: () -> Unit) = Row(ver
 private fun Sleep(minutes: Int?, onChange: (Int?) -> Unit) {
     val haptic = rememberSoftHaptic()
     Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-        RoundIcon(Icons.Rounded.Remove, "15 minutes less", { haptic(); onChange(((minutes ?: 495) - 15).coerceAtLeast(0)) })
+        RoundIcon(Icons.Rounded.Remove, "15 minutes less", { haptic(); onChange((((minutes ?: 480) - 1) / 15 * 15).coerceAtLeast(0)) })
         Text(minutes?.let(::sleepText) ?: "– h", Modifier.weight(1f).semantics { liveRegion = LiveRegionMode.Polite }, style = Type.title, textAlign = TextAlign.Center)
-        RoundIcon(Icons.Rounded.Add, "15 minutes more", { haptic(); onChange(((minutes ?: 465) + 15).coerceAtMost(24 * 60)) })
+        RoundIcon(Icons.Rounded.Add, "15 minutes more", { haptic(); onChange((((minutes ?: 465) / 15 + 1) * 15).coerceAtMost(24 * 60)) })
     }
     Wrap { listOf(360, 420, 480, 540).forEach { m -> Pill(sleepText(m), minutes == m, { onChange(if (minutes == m) null else m) }) } }
 }
