@@ -113,7 +113,7 @@ class CareUiTest : SnapTest() {
         val g = seeded(); val now = SystemClock.elapsedRealtime()
         runBlocking { CareStore(g.repo).putHeat(HeatRun(now, now + 60_000, g.repo.clock.millis(), HeatTimer.boot(context), 6)) }
         ShadowSystemClock.advanceBy(Duration.ofMinutes(5))
-        show(g) { HeatTimerScreen() }; settle()
+        show(g) { HeatTimerScreen() }; awaitText("How's the pain now?")
         rule.onNodeWithText("How's the pain now?").assertExists()
         assertFalse(runBlocking { HeatTimer.finish(context, g.repo) })
         assertEquals(60, runBlocking { g.repo.dao.reliefNow() }.single().durationSeconds)
@@ -128,6 +128,20 @@ class CareUiTest : SnapTest() {
         shadowOf(android.os.Looper.getMainLooper()).idleFor(Duration.ofMinutes(14)); assertNull(done())
         shadowOf(android.os.Looper.getMainLooper()).idleFor(Duration.ofMinutes(1)); assertEquals("your timer is done", done()!!.extras.getString("android.title"))
         c.destroy(); assertFalse(ShadowPowerManager.getLatestWakeLock().isHeld)
+    }
+
+    /** Seen on a real phone: locking it with this screen open cancelled the alert a moment after it was posted. */
+    @Test fun aScreenNobodyIsLookingAtDoesNotSilenceTheAlert() {
+        val app = context as Application; shadowOf(app).grantPermissions(Manifest.permission.POST_NOTIFICATIONS)
+        val done = { shadowOf(app.getSystemService(NotificationManager::class.java)).getNotification(HeatTimer.ID_DONE) }
+        val g = seeded(); show(g) { HeatTimerScreen() }
+        rule.activityRule.scenario.moveToState(androidx.lifecycle.Lifecycle.State.CREATED)
+        val now = SystemClock.elapsedRealtime()
+        runBlocking { CareStore(g.repo).putHeat(HeatRun(now - 60_000, now, g.repo.clock.millis(), HeatTimer.boot(context), 6)); HeatTimer.finish(context, g.repo) }
+        HeatTimer.notifyDone(context); settle(); rule.mainClock.advanceTimeBy(10_000); settle()
+        assertNotNull(done())
+        rule.activityRule.scenario.moveToState(androidx.lifecycle.Lifecycle.State.RESUMED); settle(); rule.mainClock.advanceTimeBy(5_000); settle()
+        assertNull(done())
     }
 
     @Test @Config(qualifiers = TALL) fun countersSave() {

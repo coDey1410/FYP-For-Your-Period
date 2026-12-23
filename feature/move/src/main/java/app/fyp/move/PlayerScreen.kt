@@ -144,6 +144,7 @@ private fun LivePlayer(routine: Routine, s: Session, settings: Settings, control
     DisposableEffect(view, s.running) { view.keepScreenOn = s.running; onDispose { view.keepScreenOn = false } }
     PlayerContent(routine, s, settings.voiceCues, onVoice, ask, control::previous, { if (s.running) control.pause() else control.resume() }, control::skip)
     if (leaving) ModalBottomSheet(stay, sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true), shape = RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp), containerColor = Fyp.colors.canvas, contentColor = Fyp.colors.text) {
+        SheetWindowFix()
         LeaveSheet(s, stay) { leaving = false; onEnd() }
     }
 }

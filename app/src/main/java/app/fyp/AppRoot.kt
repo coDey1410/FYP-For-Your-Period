@@ -126,6 +126,7 @@ internal fun MainShell(target: Dest? = null, onTarget: () -> Unit = {}) {
         sheetDate?.let { d ->
             ModalBottomSheet({ sheetDate = null }, sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true),
                 shape = RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp), containerColor = Fyp.colors.canvas, contentColor = Fyp.colors.text) {
+                SheetWindowFix()
                 QuickLogSheet(parse(d)) { sheetDate = null }
             }
         }

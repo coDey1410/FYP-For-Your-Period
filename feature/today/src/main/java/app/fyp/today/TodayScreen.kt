@@ -1,5 +1,6 @@
 package app.fyp.today
 
+import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
@@ -41,23 +42,26 @@ fun TodayScreen(reliefCard: @Composable () -> Unit = {}, stageCards: @Composable
         }
     }.collectAsStateWithLifecycle(null)
     val logger = rememberPeriodLogger()
+    val scroll = rememberScrollState()
     Screen {
         val d = data ?: return@Screen
         TodayContent(
             d.snapshot, d.settings, d.logs, d.nutrition, LocalTime.now(repo.clock).hour, logger, reliefCard, stageCards, nav::go,
+            scroll,
         ) { change -> graph.scope.launch { repo.updateNutrition(d.snapshot.today, change) } }
+        StatusBarVeil { scroll.value > 0 }
     }
 }
 
 @Composable
 private fun TodayContent(
     s: CycleSnapshot, settings: Settings, logs: List<DailyLog>, nutrition: NutritionLog, hour: Int, logger: PeriodLogger,
-    reliefCard: @Composable () -> Unit, stageCards: @Composable () -> Unit, go: (Dest) -> Unit, onNutrition: ((NutritionLog) -> NutritionLog) -> Unit,
+    reliefCard: @Composable () -> Unit, stageCards: @Composable () -> Unit, go: (Dest) -> Unit, scroll: ScrollState, onNutrition: ((NutritionLog) -> NutritionLog) -> Unit,
 ) {
     val mode = modeOf(s, settings)
     var preview by remember(s) { mutableStateOf<Int?>(null) }
     val gutter = Modifier.padding(horizontal = 24.dp)
-    Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).safeDrawingPadding(), horizontalAlignment = Alignment.CenterHorizontally) {
+    Column(Modifier.fillMaxSize().verticalScroll(scroll).safeDrawingPadding(), horizontalAlignment = Alignment.CenterHorizontally) {
         Row(gutter.fillMaxWidth().padding(top = 14.dp), verticalAlignment = Alignment.CenterVertically) {
             Column(Modifier.weight(1f)) {
                 Soft(s.today.format(DateTimeFormatter.ofPattern("EEEE, MMMM d", Locale.getDefault())).lowercase())

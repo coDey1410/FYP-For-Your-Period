@@ -112,8 +112,9 @@ fun ArticlePage(a: Article, all: List<Article>, onBack: () -> Unit, open: (Strin
     val known = remember(all) { all.map { it.id }.toSet() }
     @Composable fun rich(s: String) = remember(s, c, known) { inline(s, c.phase.ink, known, open) }
     val reading = Type.body.copy(fontSize = 16.sp, lineHeight = 26.sp)
+    val scroll = rememberScrollState()
     Screen {
-        Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).safeDrawingPadding().padding(horizontal = 24.dp)) {
+        Column(Modifier.fillMaxSize().verticalScroll(scroll).safeDrawingPadding().padding(horizontal = 24.dp)) {
             RoundIcon(Icons.AutoMirrored.Rounded.ArrowBack, "Back", onBack, Modifier.padding(top = 12.dp))
             Text(a.category, Modifier.padding(top = 32.dp), style = Type.label, color = c.phase.ink)
             Text(a.title, Modifier.padding(top = 6.dp).semantics { heading() }, style = Type.title.copy(fontSize = 38.sp, lineHeight = 44.sp))
@@ -133,6 +134,7 @@ fun ArticlePage(a: Article, all: List<Article>, onBack: () -> Unit, open: (Strin
                 (a.sources?.let { " good places to read more: $it." } ?: ""))
             Spacer(Modifier.height(40.dp))
         }
+        StatusBarVeil { scroll.value > 0 }
     }
 }
 

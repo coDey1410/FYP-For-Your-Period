@@ -150,7 +150,7 @@ private fun IdentityPicker(onChanged: (DiscreetIdentity) -> Unit) {
             }
         }
         Status(note)
-        Soft("android settings, notification headers and app stores still use the original name.")
+        Soft("the app may close when you switch: just open it again from its new icon. android settings and notification headers always say \"FYP\".")
     }
 }
 

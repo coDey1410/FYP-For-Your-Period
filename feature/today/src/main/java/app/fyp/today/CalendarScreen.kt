@@ -67,6 +67,7 @@ fun CalendarScreen() {
             fun leave(then: () -> Unit = {}) { scope.launch { sheet.hide() }.invokeOnCompletion { open = null; then() } }
             ModalBottomSheet({ open = null }, sheetState = sheet, shape = RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp),
                 containerColor = Fyp.colors.canvas, contentColor = Fyp.colors.text) {
+                SheetWindowFix()
                 DaySheet(date, d, logger,
                     onAtypical = { start, reason -> graph.scope.launch { repo.setAtypical(start, reason != null, reason) } },
                     onQuick = { leave { nav.go(Dest.QuickLog(date)) } }, onDetails = { leave { nav.go(Dest.DetailedLog(date)) } })

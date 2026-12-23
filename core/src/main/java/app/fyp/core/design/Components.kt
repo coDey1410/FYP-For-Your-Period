@@ -24,6 +24,9 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalHapticFeedback
+import androidx.compose.ui.platform.LocalView
+import androidx.compose.ui.window.DialogWindowProvider
+import android.os.Build
 import androidx.compose.ui.semantics.*
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
@@ -73,8 +76,9 @@ fun Screen(modifier: Modifier = Modifier, aura: Boolean = true, content: @Compos
 @Composable
 fun Page(title: String, subtitle: String? = null, onBack: (() -> Unit)? = null, bottomRoom: Dp = 32.dp,
          trailing: @Composable (() -> Unit)? = null, content: @Composable ColumnScope.() -> Unit) {
+    val scroll = rememberScrollState()
     Screen {
-        Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).safeDrawingPadding().padding(horizontal = 20.dp),
+        Column(Modifier.fillMaxSize().verticalScroll(scroll).safeDrawingPadding().padding(horizontal = 20.dp),
             verticalArrangement = Arrangement.spacedBy(16.dp)) {
             Row(Modifier.fillMaxWidth().padding(top = 12.dp), verticalAlignment = Alignment.CenterVertically) {
                 if (onBack != null) { RoundIcon(Icons.AutoMirrored.Rounded.ArrowBack, "Back", onBack); Spacer(Modifier.width(12.dp)) }
@@ -87,7 +91,18 @@ fun Page(title: String, subtitle: String? = null, onBack: (() -> Unit)? = null, 
             content()
             Spacer(Modifier.height(bottomRoom))
         }
+        StatusBarVeil { scroll.value > 0 }
     }
+}
+
+/** Fades scrolled content out under the status bar, so it never runs into the clock. Place it last in the screen's Box. */
+@Composable
+fun BoxScope.StatusBarVeil(scrolled: () -> Boolean) {
+    val canvas = Fyp.colors.canvas
+    val on by remember { derivedStateOf(scrolled) }
+    val alpha by animateFloatAsState(if (on) 1f else 0f, Motion.soft(250), label = "veil")
+    Box(Modifier.align(Alignment.TopCenter).fillMaxWidth().windowInsetsTopHeight(WindowInsets.statusBars.add(WindowInsets(top = 16.dp)))
+        .drawBehind { drawRect(Brush.verticalGradient(0f to canvas, .6f to canvas.copy(alpha = .94f), 1f to canvas.copy(alpha = 0f)), alpha = alpha) })
 }
 
 /** Frosted card. Pass [onClick] to make the whole card a button. */
@@ -241,4 +256,14 @@ fun rememberSoftHaptic(): () -> Unit {
     val h = LocalHapticFeedback.current
     val on = LocalHapticsEnabled.current
     return remember(h, on) { { if (on) h.performHapticFeedback(HapticFeedbackType.TextHandleMove) } }
+}
+
+/** Call first inside a bottom sheet: its own window otherwise paints a white strip behind three-button navigation. */
+@Composable
+fun SheetWindowFix() {
+    val view = LocalView.current
+    LaunchedEffect(view) {
+        val window = generateSequence(view.parent) { it.parent }.filterIsInstance<DialogWindowProvider>().firstOrNull()?.window
+        if (Build.VERSION.SDK_INT >= 29) window?.isNavigationBarContrastEnforced = false
+    }
 }

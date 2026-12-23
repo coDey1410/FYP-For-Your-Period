@@ -1,5 +1,8 @@
 package app.fyp.care
 
+import androidx.lifecycle.repeatOnLifecycle
+import androidx.lifecycle.compose.LocalLifecycleOwner
+import androidx.lifecycle.Lifecycle
 import android.Manifest
 import android.os.Build
 import android.os.SystemClock
@@ -170,7 +173,10 @@ private data class Loaded(val run: HeatRun?)
             closed != null -> SessionEnd(closed[0]!!, closed[1], closed[2], true, {}, nav::back)
             run?.reliefId != null -> {
                 val spent = produceState<Int?>(null, run) { value = graph.repo.dao.reliefNow().find { it.id == run.reliefId }?.durationSeconds ?: run.plannedSeconds }.value
-                LaunchedEffect(run.reliefId) { HeatTimer.cancelDone(context) }
+                // Only once someone has really seen this. A composition stays alive behind a locked phone, and clearing the
+                // alert from there would silence it the instant it is posted. The pause lets sound and vibration finish.
+                val owner = LocalLifecycleOwner.current
+                LaunchedEffect(run.reliefId, owner) { owner.repeatOnLifecycle(Lifecycle.State.RESUMED) { delay(4_000); HeatTimer.cancelDone(context) } }
                 if (spent != null) {
                     Notice("Take the pad off now and let your skin cool before using it again.")
                     SessionEnd(spent, run.painBefore, null, false, { v -> end = listOf(spent, run.painBefore, v); graph.scope.launch { HeatTimer.clear(context, graph.repo, v) } }, nav::back)
