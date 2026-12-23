@@ -36,6 +36,7 @@ room-compiler = { module = "androidx.room:room-compiler", version.ref = "room" }
 sqlcipher = { module = "net.zetetic:sqlcipher-android", version = "4.11.0" }
 bouncycastle = { module = "org.bouncycastle:bcprov-jdk18on", version = "1.82" }
 biometric = { module = "androidx.biometric:biometric", version = "1.1.0" }
+fragment = { module = "androidx.fragment:fragment", version = "1.8.9" }
 camera-core = { module = "androidx.camera:camera-core", version.ref = "camera" }
 camera-camera2 = { module = "androidx.camera:camera-camera2", version.ref = "camera" }
 camera-lifecycle = { module = "androidx.camera:camera-lifecycle", version.ref = "camera" }

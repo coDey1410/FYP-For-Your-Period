@@ -1,5 +1,9 @@
 package app.fyp.profile
 
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.ui.draw.drawWithContent
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.Brush
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.fadeIn
@@ -54,7 +58,16 @@ fun OnboardingScreen() {
                 repeat(4) { Box(Modifier.width(if (it == step) 28.dp else 8.dp).height(8.dp).clip(CircleShape).background(if (it <= step) Fyp.colors.phase.ink else Fyp.colors.hairline)) }
             }
             AnimatedContent(step, Modifier.weight(1f).fillMaxWidth(), transitionSpec = { (if (reduce) fadeIn(Motion.soft(1)) else fadeIn(Motion.soft(Motion.LONG))) togetherWith fadeOut(Motion.soft(if (reduce) 1 else 250)) }, label = "step") { at ->
-                Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(vertical = 24.dp), if (at == 0 || at == 3) Arrangement.Center else Arrangement.Top) {
+                val scroll = rememberScrollState()
+                // On short screens the second question starts below the fold: bring it up once the first is answered.
+                if (at == 1) LaunchedEffect(lastStart, unsure) { if (lastStart != null || unsure) scroll.animateScrollTo(scroll.maxValue, Motion.soft(if (reduce) 1 else Motion.LONG)) }
+                val more by animateFloatAsState(if (scroll.canScrollForward) 1f else 0f, Motion.soft(), label = "more")
+                val canvas = Fyp.colors.canvas
+                Column(Modifier.fillMaxSize().drawWithContent {
+                    drawContent()
+                    val h = 56.dp.toPx()
+                    drawRect(Brush.verticalGradient(listOf(canvas.copy(alpha = 0f), canvas), size.height - h, size.height), Offset(0f, size.height - h), alpha = more)
+                }.verticalScroll(scroll).padding(vertical = 24.dp), if (at == 0 || at == 3) Arrangement.Center else Arrangement.Top) {
                     when (at) {
                         0 -> Welcome()
                         1 -> Dates(today, lastStart?.let(LocalDate::parse), unsure, length, { lastStart = it.toString(); unsure = false }, { unsure = it; if (it) lastStart = null }, { length = it })

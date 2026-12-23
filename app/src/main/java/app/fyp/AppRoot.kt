@@ -18,6 +18,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.shadow
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
@@ -115,7 +116,11 @@ internal fun MainShell(target: Dest? = null, onTarget: () -> Unit = {}) {
             val route = controller.currentBackStackEntryAsState().value?.destination?.route
             AnimatedVisibility(Tab.entries.any { it.route == route }, Modifier.align(Alignment.BottomCenter),
                 enter = fadeIn(Motion.soft()) + slideInVertically(Motion.soft()) { it / 2 }, exit = fadeOut(Motion.soft())) {
+                // Content fades out under the bar instead of colliding with the system buttons.
+                val canvas = Fyp.colors.canvas
+                Box(Modifier.background(Brush.verticalGradient(listOf(canvas.copy(alpha = 0f), canvas)))) {
                 NavPill(route, { controller.openTab(it.route) }) { nav.go(Dest.QuickLog()) }
+                }
             }
         }
         sheetDate?.let { d ->
@@ -141,7 +146,7 @@ private fun NavPill(route: String?, onTab: (Tab) -> Unit, onLog: () -> Unit) {
     Row(
         Modifier.navigationBarsPadding().padding(horizontal = 16.dp, vertical = 12.dp).widthIn(max = 480.dp).fillMaxWidth()
             .shadow(18.dp, CircleShape, ambientColor = c.text.copy(alpha = .25f), spotColor = c.text.copy(alpha = .25f))
-            .clip(CircleShape).background(if (c.isDark) c.card.copy(alpha = .96f) else c.canvas.copy(alpha = .96f)).border(1.dp, c.hairline, CircleShape).padding(6.dp),
+            .clip(CircleShape).background(if (c.isDark) c.card else c.canvas).border(1.dp, c.hairline, CircleShape).padding(6.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Tab.entries.forEachIndexed { i, t ->

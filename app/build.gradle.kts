@@ -22,6 +22,8 @@ dependencies {
     implementation(project(":core"))
     listOf("today", "log", "modes", "care", "move", "insights", "profile").forEach { implementation(project(":feature:$it")) }
     implementation(libs.biometric)
+    // biometric 1.1.0 brings fragment 1.2, which crashes every activity-result launch (permissions, file pickers).
+    implementation(libs.fragment)
     testImplementation(project(":testkit"))
     debugImplementation(platform(libs.compose.bom)); debugImplementation(libs.compose.test.manifest)
 }
