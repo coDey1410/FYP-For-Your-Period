@@ -1,0 +1,54 @@
+FYP: For Your Period
+Copyright (c) 2026 coDey1410. All rights reserved.
+
+PROPRIETARY LICENCE - SOURCE VISIBLE, NOT OPEN SOURCE
+
+1. Ownership. This repository, including its source code, text, artwork,
+   animations, interface design and documentation (the "Work"), belongs to the
+   copyright holder. It is published so that it can be read. No rights are
+   granted except those stated here.
+
+2. What you may do. You may view the Work on GitHub. Section 5 describes the
+   limited rights that GitHub's own terms give its users.
+
+3. What you may not do without prior written permission. You may not, for the
+   whole Work or any substantial part of it:
+   a. copy, download for reuse, modify, translate, port or create derivative
+      works from it;
+   b. build, run, deploy or use it, privately or commercially;
+   c. publish, distribute, sell, rent, sublicense or host it, in source or
+      compiled form, including on Google Play, the App Store or any other app
+      store, website or repository, whether free or paid, and whether or not it
+      has been renamed or restyled;
+   d. use it to train, fine-tune or evaluate machine learning models, or
+      include it in a dataset;
+   e. remove or alter any copyright, licence or ownership notice.
+
+4. Name and branding. No right is granted to use the names "FYP" or
+   "For Your Period" as the name of an app, or the Work's icons or visual
+   identity, or to suggest any connection with the copyright holder.
+
+5. GitHub and the law. Nothing here removes rights that GitHub's Terms of
+   Service give GitHub or its users for a public repository, such as viewing it
+   and forking it within GitHub, or rights that applicable law does not allow to
+   be excluded. A fork on GitHub gives no permission to do anything listed in
+   section 3 outside what those terms allow.
+
+6. Third-party material. Fonts, libraries and tools made by others stay under
+   their own licences, listed in THIRD_PARTY_NOTICES.md. This licence does not
+   restrict or replace those licences.
+
+7. Contributions. Do not submit code unless the copyright holder has agreed in
+   writing on the terms for it.
+
+8. Termination. Any breach ends all permission given here at once. You must
+   then stop using the Work and delete every copy you control. The copyright
+   holder may pursue any remedy available in law, including takedown notices to
+   app stores and hosting services.
+
+9. No warranty. The Work is provided "as is", without warranty of any kind. It
+   is not a medical device and does not give medical advice, and its health
+   content has not been reviewed by a clinician. To the extent the law allows,
+   the copyright holder is not liable for any loss or harm arising from it.
+
+To ask for permission, open an issue in this repository.

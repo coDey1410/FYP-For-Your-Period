@@ -1,3 +1,4 @@
+// Copyright (c) 2026 coDey1410. All rights reserved. Proprietary: see LICENSE. No copying, reuse or publication.
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.android)

@@ -1,9 +1,15 @@
 # FYP: For Your Period
 
+> **Copyright (c) 2026 coDey1410. All rights reserved.**
+> This code is public to read. It is not open source. You may not copy, reuse, build, modify or publish it,
+> in any app store or anywhere else, without written permission. See [LICENSE](LICENSE).
+
 A private, local-first cycle and wellness app for Android. No account, no ads, no analytics.
 Everything is stored in an encrypted database on the phone.
 
 ## Build and run
+
+For the owner and people with written permission.
 
 Needs JDK 17 and the Android SDK (platform 36). Set `sdk.dir` in `local.properties`.
 
@@ -54,3 +60,7 @@ Needs JDK 17 and the Android SDK (platform 36). Set `sdk.dir` in `local.properti
 - Publish a privacy policy.
 
 Fonts: Fraunces and Plus Jakarta Sans, under the SIL Open Font License (`docs/licenses`).
+
+## Licence
+
+Proprietary, all rights reserved: [LICENSE](LICENSE). Fonts and libraries by others keep their own licences: [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
